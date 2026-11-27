@@ -1,39 +1,49 @@
-# Productivity Pro
+# Productivity Pro — Android Task Manager
 
-A production-oriented Android productivity app built with Kotlin, Jetpack Compose, Material 3, Room, and Android notifications.
+An Android productivity application built with Kotlin and Jetpack Compose. It lets users create and manage tasks, store them locally, and schedule on-device reminders.
 
-## Current features
+> **Project status:** Android application project. A public Play Store listing or hosted interactive demo is not currently documented. Build and test the app locally before treating it as release-ready.
 
-- Create tasks with title and optional notes
-- Mark tasks complete/incomplete
-- Delete tasks
-- Persist tasks locally with Room
-- Schedule task reminders
-- Restore scheduled reminders after device reboot
-- Android 24+ support
-- Material 3 UI with system light/dark theme support
-- Notification permission handling for Android 13+
+## Features
 
-## Tech stack
+- Create tasks with a title and optional notes.
+- Mark tasks complete or incomplete.
+- Delete tasks.
+- Persist task data locally using Room.
+- Schedule reminders and restore scheduled reminders after device reboot.
+- Material 3 interface with system light/dark theme support.
+- Handle notification permission requirements on Android 13 and later.
 
-- Kotlin 2.0.21
-- Jetpack Compose + Material 3
-- Android Gradle Plugin 8.9.2
-- Gradle 8.11.1 (CI)
-- Java 17
-- Compile SDK 36
-- Target SDK 36
-- Minimum SDK 24
-- Room 2.7.0
-- Lifecycle ViewModel + StateFlow
+## Screenshots
 
-## Project structure
+Add real emulator or device captures to `docs/screenshots/` and embed them below when available. Recommended captures:
+
+- Task list / home screen
+- Add or edit task screen
+- Reminder or notification example
+- Completed task state
+
+Do not use mockups as evidence of implemented functionality.
+
+## Tech Stack
+
+| Component | Technology |
+|---|---|
+| Language | Kotlin 2.0.21 |
+| UI | Jetpack Compose, Material 3 |
+| Local storage | Room 2.7.0 |
+| Architecture | ViewModel, StateFlow |
+| Notifications | Android notifications |
+| Build | Android Gradle Plugin 8.9.2 |
+| Java | 17 |
+| SDK | Compile / Target 36, Minimum 24 |
+
+## Project Structure
 
 ```text
 Productivity-Pro-App/
 ├── app/
 │   ├── build.gradle.kts
-│   ├── proguard-rules.pro
 │   └── src/main/
 │       ├── AndroidManifest.xml
 │       ├── java/com/naveen/productivitypro/
@@ -43,31 +53,62 @@ Productivity-Pro-App/
 │       │   ├── ui/theme/
 │       │   └── viewmodel/
 │       └── res/
-│           ├── drawable/ic_app_icon.xml
-│           └── values/styles.xml
 ├── .github/workflows/android-build.yml
 ├── gradle/libs.versions.toml
 ├── build.gradle.kts
 └── settings.gradle.kts
 ```
 
-## Build locally
+## Requirements
 
-Open the repository root in Android Studio with Android SDK 36 installed. Sync Gradle and run the `app` configuration on an emulator or physical Android device.
+- Android Studio with Android SDK 36 installed.
+- JDK 17.
+- Android emulator or physical device running Android 7.0 (API 24) or later.
 
-The GitHub Actions workflow installs Gradle 8.11.1 and validates unit tests, lint, debug APK generation, and release App Bundle generation.
+## Build and Run
 
-## Release checklist
+1. Clone the repository:
 
-1. Set the final Play Store application ID if you need a different permanent ID.
-2. Create and securely store a release keystore outside Git.
-3. Configure release signing through local/CI secrets; never commit the keystore or passwords.
-4. Run `gradle :app:bundleRelease` locally with the signing configuration.
-5. Test the signed AAB on a physical device through Play Console internal/closed testing.
-6. Prepare Play Console privacy policy, Data Safety, content rating, target audience, screenshots, feature graphic, and store descriptions.
+   ```bash
+   git clone https://github.com/Naveen022004/Productivity-Pro-App.git
+   cd Productivity-Pro-App
+   ```
+
+2. Open the project root in Android Studio.
+3. Allow Gradle sync to complete. Install any SDK components requested by Android Studio.
+4. Select the `app` run configuration and choose an emulator or connected device.
+5. Press **Run**.
+
+You can also build a debug APK from the project root if the Gradle wrapper is present:
+
+**Windows**
+```powershell
+.\gradlew.bat :app:assembleDebug
+```
+
+**macOS / Linux**
+```bash
+./gradlew :app:assembleDebug
+```
+
+The debug APK is normally generated under `app/build/outputs/apk/debug/`.
+
+## Testing
+
+The repository includes a GitHub Actions Android build workflow. Check the [Actions tab](https://github.com/Naveen022004/Productivity-Pro-App/actions) for the latest build and test status.
+
+## Demo and Release
+
+- **Source code:** [Productivity-Pro-App on GitHub](https://github.com/Naveen022004/Productivity-Pro-App)
+- **Interactive demo:** Run the application on an Android emulator or device using the steps above.
+- **Play Store:** No public listing link is currently available.
+
+Before publishing, configure release signing securely, test a signed App Bundle, and prepare the Play Console store listing, privacy policy, Data Safety form, screenshots, and content rating. Never commit keystores or signing passwords.
 
 ## Privacy
 
-The current application is designed for local task storage and does not require an account or backend. Notifications are generated on-device. If future versions add analytics, advertising, cloud sync, or accounts, update the privacy policy and Data Safety declaration before release.
+The current project description and implementation are based on local task storage and on-device notifications. Review the actual app behavior and the privacy policy before release. If analytics, advertising, accounts, or cloud sync are added, update privacy disclosures accordingly.
 
-See `docs/PRIVACY_POLICY.md` for the current policy draft.
+## Author
+
+**Naveen Sindhu** · [GitHub](https://github.com/Naveen022004)
