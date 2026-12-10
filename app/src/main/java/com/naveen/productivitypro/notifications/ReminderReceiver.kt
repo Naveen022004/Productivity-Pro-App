@@ -14,12 +14,14 @@ class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val title = intent.getStringExtra(EXTRA_TITLE) ?: "Productivity reminder"
         val taskId = intent.getLongExtra(EXTRA_TASK_ID, 0L)
-        val manager = context.getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(
-            NotificationChannel(CHANNEL_ID, "Task reminders", NotificationManager.IMPORTANCE_HIGH).apply {
-                description = "Reminders for scheduled productivity tasks"
-            }
-        )
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O) {
+            val manager = context.getSystemService(NotificationManager::class.java)
+            manager.createNotificationChannel(
+                NotificationChannel(CHANNEL_ID, "Task reminders", NotificationManager.IMPORTANCE_HIGH).apply {
+                    description = "Reminders for scheduled productivity tasks"
+                }
+            )
+        }
 
         val openIntent = Intent(context, MainActivity::class.java)
         val contentIntent = android.app.PendingIntent.getActivity(
