@@ -1,10 +1,9 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("org.jetbrains.kotlin.android")
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.ksp)
 }
-
-apply(plugin = "org.jetbrains.kotlin.android")
 
 android {
     namespace = "com.naveen.productivitypro"
